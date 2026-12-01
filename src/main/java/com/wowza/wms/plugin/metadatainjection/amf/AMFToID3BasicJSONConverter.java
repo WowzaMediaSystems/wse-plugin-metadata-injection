@@ -14,6 +14,7 @@ public class AMFToID3BasicJSONConverter implements IAMFToID3Converter
 {
 
 	public static final String WOWZA_CONVERTER_TYPE_BASIC_JSON = "basic_json";
+	private static final String ON_TEXT_DATA_TRACK_ID = "trackid";
 	private static final Class<AMFToID3BasicJSONConverter> CLASS = AMFToID3BasicJSONConverter.class;
 	private static final String CLASS_NAME = CLASS.getSimpleName();
 
@@ -41,7 +42,16 @@ public class AMFToID3BasicJSONConverter implements IAMFToID3Converter
 
 		HashMap<String, Object> j = AMFToID3Converter.AMFObjtoJSON(amfList.getObject(1));
 		j.remove("wowzaConverter");
-		j.put("eventType", amfList.getString(0));
+		String eventType = amfList.getString(0);
+		if (AMFToID3Converter.EVENT_ON_TEXT_DATA.equals(eventType))
+		{
+			// AMF numbers are always doubles, so a caption's track ID would be written as 99.0
+			Object trackId = j.get(ON_TEXT_DATA_TRACK_ID);
+			if (trackId instanceof Double && (Double)trackId == Math.rint((Double)trackId)
+					&& Math.abs((Double)trackId) <= Integer.MAX_VALUE)
+				j.put(ON_TEXT_DATA_TRACK_ID, ((Double)trackId).intValue());
+		}
+		j.put("eventType", eventType);
 		try
 		{
 			payload = new ObjectMapper().writeValueAsString(j);

@@ -25,7 +25,7 @@ public class AMFToID3Converter
 	private final WMSLogger logger;
 
 	public static final String PROPNAME_CONVERT_ON_TEXT_DATA = "amfToID3ConversionOnTextData";
-	private static final String EVENT_ON_TEXT_DATA = "onTextData";
+	static final String EVENT_ON_TEXT_DATA = "onTextData";
 
 	private AMFToID3BasicStringConverter basicStringConverter = null;
 	private AMFToID3BasicJSONConverter basicJSONConverter = null;
