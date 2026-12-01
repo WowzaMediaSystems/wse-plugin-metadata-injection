@@ -207,6 +207,7 @@ Add the following module to `<Modules>`. It converts the injected AMF data to ID
 | metadataApiKey             | String   | The key an API request must send in the `metadata-api-key` header when `useMetadataApiKey` is true. Set in `VHost.xml`; a value in `Application.xml` overrides it for that application |
 | amfToID3ConversionEnabled | Boolean | convert AMF data to ID3 data.  Default false |
 | amfToID3ConversionAddToManifest | Boolean | Adds to HLS Manifest tag `#EXT-X-METADATA-EVENT-*` with guid of event. Default false |
+| amfToID3ConversionOnTextData | Boolean | Also convert `onTextData` caption events, which carry no `wowzaConverter` value. Each becomes a JSON payload with the event's fields (`text`, `language`, `trackid`) and `eventType` set to `onTextData`. Default false |
 | amfToID3ConversionVerboseMaximum | Integer | How many verbose log messages to log. Default 5| 
 | amfToID3ConversionFailedMaximum | Integer | How many failed log messages to log. Default 5
 | metadataDataChannelEnabled | Boolean | Send data events to WebRTC viewers over a data channel. Requires WSE 4.12+ and the WebRTC properties below. Default false |
