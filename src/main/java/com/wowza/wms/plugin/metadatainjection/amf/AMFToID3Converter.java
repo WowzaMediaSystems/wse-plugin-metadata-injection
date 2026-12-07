@@ -24,15 +24,20 @@ public class AMFToID3Converter
 	private static final String CLASS_NAME = CLASS.getSimpleName();	
 	private final WMSLogger logger;
 
+	public static final String PROPNAME_CONVERT_ON_TEXT_DATA = "amfToID3ConversionOnTextData";
+	static final String EVENT_ON_TEXT_DATA = "onTextData";
+
 	private AMFToID3BasicStringConverter basicStringConverter = null;
 	private AMFToID3BasicJSONConverter basicJSONConverter = null;
 	private int maxFailedConversionMessages = 20;
 	private int countFailedConversionMessages = 0;
 	private int maxVerboseConversionMessages = 20;
+	private final boolean convertOnTextData;
 
 	public AMFToID3Converter(IApplicationInstance appInstance)
 	{
 		this.logger = WMSLoggerFactory.getLoggerObj(CLASS, appInstance);
+		this.convertOnTextData = appInstance.getProperties().getPropertyBoolean(PROPNAME_CONVERT_ON_TEXT_DATA, false);
 
 		// Create all converters here
 		// "basic_string"
@@ -155,14 +160,9 @@ public class AMFToID3Converter
 	{
 		if (converterID == null)
 		{
-			try
-			{
-//				String payloadType = amfList.getString(0);
-			}
-			catch (Exception e)
-			{
-			}
-
+			// Caption events carry no converter ID
+			if (convertOnTextData && EVENT_ON_TEXT_DATA.equals(amfList.getString(0)))
+				return basicJSONConverter;
 		}
 		else if (converterID.toLowerCase().equals(AMFToID3BasicStringConverter.WOWZA_CONVERTER_TYPE_BASIC_STRING))
 		{
